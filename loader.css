@@ -1,0 +1,30 @@
+/* Bulletproof Artemis loader. Base state: overlay shown; CSS auto-hides it even if JS never runs. */
+#load{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(130% 120% at 50% 38%,#123f48 0%,#0b1f2a 60%,#071217 100%);color:#CFE4E6;
+ /* Safety: auto dismiss at ~4.4s regardless of JS */
+ animation:loadAuto .6s linear 4.4s forwards}
+@keyframes loadAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+html.loaded #load{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease}
+html.noload #load{display:none}
+#load .stage{position:relative;width:min(46vmin,260px);aspect-ratio:1}
+#load svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#load .ix-dodec line{stroke:#5E9EA5;stroke-width:.5;opacity:0;stroke-linecap:round}
+#load .ix-dodec line.h{animation:ixh .7s ease forwards}
+#load .ix-dodec line.v{stroke-dasharray:1;stroke-dashoffset:1;animation:ixv .6s ease forwards}
+@keyframes ixh{0%{opacity:0}100%{opacity:.5}}
+@keyframes ixv{0%{opacity:0;stroke-dashoffset:1}30%{opacity:.7}100%{opacity:.55;stroke-dashoffset:0}}
+#load .ix-pts circle{opacity:0;transform:translate(var(--x),var(--y));animation:ixc .9s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes ixc{0%{opacity:0;transform:translate(var(--x),var(--y))}30%{opacity:1}85%{opacity:.95}100%{opacity:0;transform:translate(0,.5px) scale(.4)}}
+#load .mark{position:absolute;left:50%;top:50%;width:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;filter:blur(8px);
+ animation:ixmark .9s cubic-bezier(.2,.7,.2,1) 1.5s forwards}
+@keyframes ixmark{to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
+#load .word{margin-top:26px;text-align:center;opacity:0;transform:translateY(8px);animation:ixrise .8s ease 2s forwards}
+@keyframes ixrise{to{opacity:1;transform:none}}
+#load .word .w{font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.34em;color:#EAF4F5;text-transform:uppercase}
+#load .word .s{margin-top:9px;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FB0B6}
+#load .bar{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:160px;height:2px;background:rgba(159,195,200,.2);border-radius:2px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5E9EA5,#CFE4E6);transform-origin:left;transform:scaleX(0);animation:ixfill 4s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ixfill{to{transform:scaleX(1)}}
+#load .skip{position:absolute;top:20px;right:22px;background:transparent;border:1px solid rgba(159,195,200,.45);color:#CFE4E6;font:500 12px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+#load .skip:hover{background:rgba(159,195,200,.14)}
+@media (prefers-reduced-motion:reduce){#load{animation:none;display:none}}
